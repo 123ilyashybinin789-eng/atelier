@@ -1,1 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АТЕЛЬЕ — Пошив, ремонт и перетяжка мебели</title>
+<meta name="description" content="АТЕЛЬЕ — пошив и ремонт одежды, создание индивидуальных изделий, шторы и перетяжка мебели.">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #292824;
+    background: #fff;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.hero {
+    min-height: 570px;
+    background: linear-gradient(90deg, #0009, #0002),
+    url('https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=1800')
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.button {
+    display: inline-block;
+    background: #b49a78;
+    color: white;
+    padding: 16px 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+section {
+    padding: 85px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 50px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #f7f5f1;
+    padding: 35px 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card .icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.card p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.furniture {
+    background: #292824;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.furniture img {
+    width: 100%;
+    min-height: 280px;
+    object-fit: cover;
+}
+
+.furniture h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.furniture p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.contact {
+    background: #f7f5f1;
+    text-align: center;
+}
+
+.contact p {
+    margin: 15px 0;
+    color: #777;
+}
+
+form {
+    max-width: 450px;
+    margin: 35px auto 0;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+footer {
+    background: #292824;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 1.8;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .furniture {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">АТЕЛЬЕ</div>
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Работы</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Искусство создавать новое</h1>
+        <p>
+            Пошив, ремонт и преображение одежды.
+            Перетяжка мебели и воплощение ваших идей
+            в жизнь.
+        </p>
+        <a href="#contact" class="button">Записаться</a>
+    </div>
+</section>
+
+<section id="services">
+    <h2 class="section-title">Наши услуги</h2>
+    <p class="subtitle">Качество, внимание к деталям и индивидуальный подход</p>
+
+    <div class="services">
+
+        <div class="card">
+            <div class="icon">🧵</div>
+            <h3>Индивидуальный пошив</h3>
+            <p>Создание одежды по вашим меркам, эскизам и пожеланиям.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">✂️</div>
+            <h3>Ремонт одежды</h3>
+            <p>Замена молний, ремонт швов, укорачивание и восстановление вещей.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">👗</div>
+            <h3>Платья и костюмы</h3>
+            <p>Пошив повседневной, вечерней и свадебной одежды.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🪡</div>
+            <h3>Перешив одежды</h3>
+            <p>Изменение фасона, размера и создание нового образа старых вещей.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏠</div>
+            <h3>Домашний текстиль</h3>
+            <p>Пошив штор, покрывал, подушек и других текстильных изделий.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛋️</div>
+            <h3>Перетяжка мебели</h3>
+            <p>Обновление диванов, кресел, стульев и другой мягкой мебели.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="furniture">
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1000"
+         alt="Мягкая мебель">
+
+    <div>
+        <h2>Вторая жизнь вашей мебели</h2>
+        <p>
+            Старый диван или любимое кресло не обязательно выбрасывать.
+            Мы поможем обновить обивку, изменить внешний вид
+            и вернуть мебели привлекательность.
+        </p>
+        <a href="#contact" class="button">Оставить заявку</a>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2 class="section-title">Наши работы</h2>
+    <p class="subtitle">Мастерство в каждой детали</p>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700" alt="Одежда">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700" alt="Мода">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700" alt="Мебель">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Одежда">
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Свяжитесь с нами</h2>
+    <p>Расскажите, что хотите изменить или создать.</p>
+
+    <form onsubmit="sendRequest(event)">
+        <input id="name" type="text" placeholder="Ваше имя" required>
+        <input id="phone" type="tel" placeholder="Ваш телефон" required>
+        <textarea id="message" placeholder="Какая услуга вас интересует?" required></textarea>
+        <button class="button" type="submit">Отправить заявку</button>
+    </form>
+
+    <p id="result"></p>
+</section>
+
+</main>
+
+<footer>
+    <h2>АТЕЛЬЕ</h2>
+    <p>Пошив • Ремонт • Перешивка • Перетяжка мебели</p>
+    <p>© 2026 АТЕЛЬЕ. Все права защищены.</p>
+</footer>
+
+<script>
+function sendRequest(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const message = document.getElementById('message').value;
+
+    const text = `Здравствуйте! Новая заявка с сайта.\nИмя: ${name}\nТелефон: ${phone}\nУслуга: ${message}`;
+
+    document.getElementById('result').textContent =
+        'Форма работает в демонстрационном режиме. Скоро подключим отправку заявок!';
+
+    console.log(text);
+}
+</script>
+
+</body>
+</html>
