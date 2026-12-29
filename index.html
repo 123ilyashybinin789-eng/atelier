@@ -342,15 +342,44 @@ footer {
     <h2 class="section-title">Свяжитесь с нами</h2>
     <p>Расскажите, что хотите изменить или создать.</p>
 
-    <form onsubmit="sendRequest(event)">
-        <input id="name" type="text" placeholder="Ваше имя" required>
-        <input id="phone" type="tel" placeholder="Ваш телефон" required>
-        <textarea id="message" placeholder="Какая услуга вас интересует?" required></textarea>
-        <button class="button" type="submit">Отправить заявку</button>
-    </form>
+    <form <form action="https://formsubmit.co/1331-3@mail.ru"
+      method="POST">
 
-    <p id="result"></p>
+    <input type="hidden" name="_subject"
+           value="Новая заявка с сайта АТЕЛЬЕ">
 
+    <input type="hidden" name="_template"
+           value="table">
+
+    <input type="text" name="name"
+           placeholder="Ваше имя" required>
+
+    <input type="tel" name="phone"
+           placeholder="Ваш телефон" required>
+
+    <select name="service" required
+            style="width:100%;padding:16px;margin-bottom:15px;">
+        <option value="">Выберите услугу</option>
+        <option>Пошив одежды</option>
+        <option>Ремонт одежды</option>
+        <option>Перешив одежды</option>
+        <option>Свадебные платья</option>
+        <option>Шторы и текстиль</option>
+        <option>Перетяжка мебели</option>
+        <option>Другое</option>
+    </select>
+
+    <input type="date" name="date">
+
+    <textarea name="message"
+              placeholder="Опишите ваш заказ"
+              required></textarea>
+
+    <button class="button" type="submit">
+        Отправить заявку
+    </button>
+
+</form>
 <div style="margin:30px auto;">
     <h2>Свяжитесь с нами в MAX</h2>
 
