@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Панель администратора — Ателье</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#20201e;font:16px Arial,sans-serif}header{background:#20201e;color:#fff;padding:22px max(20px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;align-items:center}main{max-width:1000px;margin:35px auto;padding:0 18px}.panel,.order{background:#fff;border:1px solid #e5e2dc;border-radius:12px;padding:22px;margin-bottom:18px}input,button,select{font:inherit;padding:12px;border:1px solid #ccc;border-radius:7px}input{display:block;width:100%;margin:8px 0 14px}button{background:#20201e;color:#fff;border:0;cursor:pointer}button:disabled{opacity:.5}.hidden{display:none}.muted{color:#777}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row select{max-width:190px}.photos img{width:120px;height:120px;object-fit:cover;border-radius:8px;margin:8px 8px 0 0}.error{color:#b42318}.success{color:#167447}.order h3{margin:0 0 8px}.order p{margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><strong>АТЕЛЬЕ · Администратор</strong><button id="logout" class="hidden">Выйти</button></header>
+<main>
+<section id="login" class="panel"><h2>Вход в панель</h2><form id="login-form"><label>Email</label><input id="email" type="email" value="1331-3@mail.ru" required><label>Пароль</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Войти</button></form><p id="login-message" class="muted" role="status"></p></section>
+<section id="dashboard" class="hidden"><div class="row" style="justify-content:space-between"><h2>Заявки клиентов</h2><button id="refresh">Обновить</button></div><p id="load-message" class="muted"></p><div id="orders"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://kajoqursphbyezxhvaqe.supabase.co';
+const SUPABASE_KEY='sb_publishable_bbGgqXDTYTaydJNiPNND1w_vX5U_Xuu';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showSession(on){$('login').classList.toggle('hidden',on);$('dashboard').classList.toggle('hidden',!on);$('logout').classList.toggle('hidden',!on)}
+async function loadOrders(){
+ $('load-message').textContent='Загружаю заявки…';$('orders').innerHTML='';
+ const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});
+ if(error){$('load-message').textContent='Не удалось загрузить заявки: '+error.message;return}
+ $('load-message').textContent=data.length?'Всего заявок: '+data.length:'Пока заявок нет.';
+ for(const o of data){
+  const card=document.createElement('article');card.className='order';
+  const date=o.created_at?new Date(o.created_at).toLocaleString('ru-RU'):'';
+  const statuses=['new','in_progress','completed','cancelled'];
+  card.innerHTML='<h3>'+esc(o.customer_name||'Без имени')+'</h3><p class="muted">'+esc(date)+'</p><p><b>Телефон:</b> '+esc(o.phone)+'</p><p><b>Услуга:</b> '+esc(o.service)+'</p><p><b>Желаемая дата:</b> '+esc(o.requested_date)+'</p><p><b>Комментарий:</b> '+esc(o.message)+'</p><div class="photos"></div><div class="row"><label>Статус:</label><select class="status">'+statuses.map(s=>'<option value="'+s+'" '+(o.status===s?'selected':'')+'>'+({new:'Новая',in_progress:'В работе',completed:'Выполнена',cancelled:'Отменена'}[s])+'</option>').join('')+'</select><button class="save">Сохранить</button><span class="save-message muted"></span></div>';
+  const photos=card.querySelector('.photos');
+  for(const path of (Array.isArray(o.photo_paths)?o.photo_paths:[])){
+   const {data:sd}=await db.storage.from('order-photos').createSignedUrl(path,3600);
+   if(sd?.signedUrl){const a=document.createElement('a');a.href=sd.signedUrl;a.target='_blank';a.rel='noopener';const img=document.createElement('img');img.src=sd.signedUrl;img.alt='Фото к заявке';a.appendChild(img);photos.appendChild(a)}
+  }
+  card.querySelector('.save').addEventListener('click',async()=>{
+   const btn=card.querySelector('.save'),msg=card.querySelector('.save-message');btn.disabled=true;msg.textContent='Сохраняю…';
+   const {error}=await db.from('orders').update({status:card.querySelector('.status').value}).eq('id',o.id);
+   msg.textContent=error?'Ошибка: '+error.message:'Сохранено';msg.className='save-message '+(error?'error':'success');btn.disabled=false;
+  });
+  $('orders').appendChild(card);
+ }
+}
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();$('login-message').textContent='Проверяю…';
+ const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){$('login-message').textContent='Ошибка входа: '+error.message;$('login-message').className='error';return}
+ $('password').value='';showSession(true);await loadOrders();
+});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();showSession(false)});
+$('refresh').addEventListener('click',loadOrders);
+db.auth.getSession().then(async({data})=>{if(data.session){showSession(true);await loadOrders()}});
+</script>
+</body></html>
