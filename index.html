@@ -381,7 +381,7 @@ footer {
     <h2 class="section-title">Свяжитесь с нами</h2>
     <p>Расскажите, что хотите изменить или создать.</p>
 
-    <form action="https://formsubmit.co/1331-3@mail.ru"
+    <form id="order-form" action="https://formsubmit.co/1331-3@mail.ru"
       method="POST"
       enctype="multipart/form-data">
 
@@ -423,9 +423,10 @@ footer {
     <input type="file" name="photo2"
            accept="image/jpeg,image/png">
 
-    <button class="button" type="submit">
+    <button class="button" id="order-submit" type="submit">
         Отправить заявку
     </button>
+    <p id="order-result" role="status" aria-live="polite" style="margin-top:14px;"></p>
 
 </form>
 <div style="margin:30px auto;">
@@ -478,8 +479,58 @@ footer {
     <p>© 2026 АТЕЛЬЕ. Все права защищены.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    // Форма отправляется напрямую через FormSubmit.
+(() => {
+  const SUPABASE_URL = "https://kajoqursphbyezxhvaqe.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_bbGgqXDTYTaydJNiPNND1w_vX5U_Xuu";
+  const form = document.getElementById("order-form");
+  if (!form || !window.supabase) return;
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const result = document.getElementById("order-result");
+  const button = document.getElementById("order-submit");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    button.textContent = "Отправляем…";
+    result.textContent = "";
+    const data = new FormData(form);
+    const paths = [];
+    try {
+      for (const field of ["photo1", "photo2"]) {
+        const file = data.get(field);
+        if (file && file.size) {
+          if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 5 * 1024 * 1024) throw new Error("Фотографии должны быть JPG или PNG и не больше 5 МБ каждая.");
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const path = crypto.randomUUID() + "-" + safeName;
+          const { error: uploadError } = await client.storage.from("order-photos").upload(path, file, { contentType: file.type, upsert: false });
+          if (uploadError) throw uploadError;
+          paths.push(path);
+        }
+      }
+      const { error } = await client.from("orders").insert({
+        customer_name: String(data.get("name") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        service: String(data.get("service") || "").trim(),
+        requested_date: data.get("date") || null,
+        message: String(data.get("message") || "").trim(),
+        photo_paths: paths
+      });
+      if (error) throw error;
+      form.reset();
+      result.textContent = "Спасибо! Заявка отправлена. Мы свяжемся с вами.";
+      result.style.color = "green";
+    } catch (error) {
+      console.error("Order submission failed:", error);
+      result.textContent = "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам: +7 996 002-47-80.";
+      result.style.color = "#a22";
+      if (paths.length) await client.storage.from("order-photos").remove(paths).catch(() => {});
+    } finally {
+      button.disabled = false;
+      button.textContent = "Отправить заявку";
+    }
+  });
+})();
 </script>
 
 </body>
