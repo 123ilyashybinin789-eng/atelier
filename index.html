@@ -342,7 +342,7 @@ footer {
     <h2 class="section-title">Свяжитесь с нами</h2>
     <p>Расскажите, что хотите изменить или создать.</p>
 
-    <form <form action="https://formsubmit.co/1331-3@mail.ru"
+    <form action="https://formsubmit.co/1331-3@mail.ru"
       method="POST"
       enctype="multipart/form-data">
 
@@ -440,19 +440,7 @@ footer {
 </footer>
 
 <script>
-    event.preventDefault();
-
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const message = document.getElementById('message').value;
-
-    const text = `Здравствуйте! Новая заявка с сайта.\nИмя: ${name}\nТелефон: ${phone}\nУслуга: ${message}`;
-
-    document.getElementById('result').textContent =
-        'Форма работает в демонстрационном режиме. Скоро подключим отправку заявок!';
-
-    console.log(text);
-}
+    // Форма отправляется напрямую через FormSubmit.
 </script>
 
 </body>
