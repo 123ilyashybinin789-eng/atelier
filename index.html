@@ -343,7 +343,52 @@ footer {
     <p>Расскажите, что хотите изменить или создать.</p>
 
     <form <form action="https://formsubmit.co/1331-3@mail.ru"
-      method="POST">
+      method="POST"
+      enctype="multipart/form-data">
+
+    <input type="hidden" name="_subject"
+           value="Новый заказ — АТЕЛЬЕ">
+
+    <input type="hidden" name="_template"
+           value="table">
+
+    <input type="text" name="name"
+           placeholder="Ваше имя" required>
+
+    <input type="tel" name="phone"
+           placeholder="Ваш телефон" required>
+
+    <select name="service" required
+            style="width:100%;padding:16px;margin-bottom:15px;">
+        <option value="">Выберите услугу</option>
+        <option>Пошив одежды</option>
+        <option>Ремонт одежды</option>
+        <option>Перешив одежды</option>
+        <option>Свадебные платья</option>
+        <option>Шторы и текстиль</option>
+        <option>Перетяжка мебели</option>
+        <option>Другое</option>
+    </select>
+
+    <input type="date" name="date">
+
+    <textarea name="message"
+              placeholder="Опишите ваш заказ"
+              required></textarea>
+
+    <p style="margin:15px 0;">📸 Прикрепите фотографии:</p>
+
+    <input type="file" name="photo1"
+           accept="image/jpeg,image/png">
+
+    <input type="file" name="photo2"
+           accept="image/jpeg,image/png">
+
+    <button class="button" type="submit">
+        Отправить заявку
+    </button>
+
+</form>     method="POST">
 
     <input type="hidden" name="_subject"
            value="Новая заявка с сайта АТЕЛЬЕ">
